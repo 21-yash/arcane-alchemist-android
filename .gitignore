@@ -1,0 +1,35 @@
+# Godot 4 generated cache and import data
+.godot/
+*.translation
+override.cfg
+
+# Godot portable editor data (never put in repo)
+editor_data/
+
+# Builds and exported packages
+builds/
+android/build/
+*.apk
+*.aab
+*.pck
+*.tpz
+
+# Secrets, signing keys, and local credentials (NEVER commit)
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.secret
+.env
+.env.*
+secrets/
+
+# Logs and OS/editor clutter
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
