@@ -92,5 +92,7 @@ DONE and mark the next one CURRENT.
 - **Exit:** a week of testers with no crash or lost save
 
 ## Notes
-Phase 0 committed as fd12ef5 in C:\arcane-alchemist. No online backup yet. The old copy at
-D:\arcane-alchemist-android can be deleted once the user agrees.
+Phase 0 committed as fd12ef5 in C:\arcane-alchemist; Phase 1 doc updates committed as
+91a14ca. Backed up to private GitHub repo origin
+(https://github.com/21-yash/arcane-alchemist-android.git). Old copy at
+D:\arcane-alchemist-android deleted.

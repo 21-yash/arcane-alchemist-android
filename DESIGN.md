@@ -14,11 +14,17 @@ This file is the source of truth for the game. Updated 2026-12-29.
   expeditions, daily quests, achievements. No trading.
 - Smooth stylised low-poly art, not blocky.
 - Portfolio and learning first; Play Store later if it turns out well.
+- Size of finished game: 5 biomes, 5 dungeons, 20 pets, 4 co-op bosses, ~80 items,
+  40 recipes.
+- Camera and screen: Android **landscape**, fixed-angle third-person chase camera in
+  exploration (no manual rotation), fixed 3/4 side camera in battle. See
+  docs/screens-and-controls.md.
 
 ### Combat
 - Turn-based with 3D animation. Only pets fight; the player commands them.
 - Team of 3 pets, one out. Swapping uses the turn.
-- Player actions each turn: move, swap or forfeit.
+- Player actions each turn: move, swap, or forfeit (plus **Tame** in wild encounters
+  only, using a Lure).
 - Brews are used outside battle only.
 - No random skill activation. The player picks every move.
 - Each pet equips 4 moves. Moves have different jobs (attack, defend, set up, support) and
@@ -27,21 +33,51 @@ This file is the source of truth for the game. Updated 2026-12-29.
 - No single move should be strong enough to decide a fight.
 - Stats: HP, Attack, Defence, Speed. No Luck.
 - Pets have passive abilities with visible triggers and no dice rolls.
-- Gear starts with stats only. Keep the rules able to support gear effects later.
+- One active ability per pet, stored as a list in data so more can be added later without
+  rewrites.
+- Each pet has 1 signature move; it is one of the moves it can equip (takes one of the 4
+  slots).
+- Move uses refill fully for PvP and co-op; carry over in dungeons and wild trips until
+  a free rest in town. Brews restore some uses between fights.
+- Order of actions: both sides pick at once; swaps happen first, then moves resolve by
+  Speed (seeded coin flip on a Speed tie; priority moves and abilities still override
+  normal Speed).
+- When a move has no uses left, the pet can use a weak neutral basic strike (unlimited
+  uses, no self-damage).
+- PvP rules: 30 seconds per turn pick, all pets scaled to a shared level cap, no extra
+  forfeit penalty beyond a loss, 1st timeout uses weak basic strike, 2 missed turns =
+  auto-forfeit.
+- Type chart: single 7-type ring where every type has 1 strength and 1 weakness:
+  Elemental > Mechanical > Beast > Mystic > Undead > Abyssal > Aeonic > Elemental.
+  New types will be added in future updates (data-driven JSON).
+- Type multipliers: 1.25x strong, 1.0x neutral, 0.65x weak. Moves carry their own type;
+  no same-type bonus (STAB) for now.
+- Damage and stats: deterministic (no random damage roll). See docs/combat-rules.md for
+  exact formulas, rounding, buff stages, and worked examples.
+- Swapping out resets that pet's own stat stages (buffs/debuffs). Effects left on the
+  enemy (e.g. Burn, stat drops) stay until the enemy swaps out or the duration ends.
+- First 5 pets finalized (subject to Phase 3 simulator checks): Forest Rabbit, Flame
+  Sprite, Sproutling, Skeletal Rat, Gear Pup — see docs/pets-first-5.md.
+- "First turn" / "on entry" abilities trigger only on the first turn after entering and
+  do not stack (e.g. Warm Ember won't burn an already-Burned pet).
+- Burn deals 8% max HP/turn for 2 turns and lowers the Burned pet's Attack by 20%
+  (does not boost the attacker).
+- Each pet has **Genes (GVs — Genetic Values)**, `0-25` per stat (`100` max total),
+  rolled once when created, tamed, or hatched (never during battle). Real GVs apply in
+  all modes including PvP (Pokemon-style). Provisional scaling: `+0.5%` per GV (`+12.5%`
+  max at 25). *Phase 10 security note:* an offline save can't prove how a GV was earned
+  (server can only check `0-25`); revisit cheat prevention before Phase 10.
+- First playable world, dungeon (`Clockwork Hollow`), boss (`Iron Colossus`, L8, untameable),
+  taming rules (`<=50%` HP, exact `%` shown, guaranteed at `<=20%` Basic / `<=35%` Sturdy),
+  and XP curve (`40*L + 10*L^2`, `100%` fought / `50%` reserve / `0%` KO'd) approved — see
+  docs/world-first-playable.md.
+- Gear starts with stats only. **Pets wear gear** (7 slots per pet; each item instance
+  can only be equipped on one pet at a time). Keep the rules able to support gear
+  effects later.
 
 ## Undecided (ask the user; do not build on these)
 | Item | Recommendation | Decide by |
 |---|---|---|
-| One ability per pet, pick 1 of 2, or two active | One; store abilities as a list | Phase 1 |
-| When do move uses refill | Full for PvP and co-op; carry over in dungeons until town; brews restore some | Phase 1 |
-| Signature move per pet | Yes, one of the moves it can equip | Phase 1 |
-| Order of actions | Both pick at once, then resolve by Speed | Phase 1 |
-| What happens with no uses left | A weak basic strike | Phase 1 |
-| Type advantages | Beast > Mystic > Abyssal > Undead > Mechanical > Elemental > Beast; Aeonic neutral | Phase 1 |
-| PvP rules | 30 seconds per pick, stats capped to a shared level | Phase 1 |
-| Camera and screen | Landscape, third-person, fixed angle | Phase 1 |
-| Size of finished game | 5 biomes, 5 dungeons, 20 pets, 4 co-op bosses, ~80 items, 40 recipes | Phase 1 |
-| Size of first playable | 1 biome, 1 dungeon, 5 pets, 1 boss | Phase 1 |
 | Gear effects | None yet; revisit after testing combat | Before Phase 7 |
 
 ## Ideas, not yet approved
