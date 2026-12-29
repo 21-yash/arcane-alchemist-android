@@ -82,9 +82,39 @@ tools/      content validator, battle simulator
 - Do not delete or overwrite user files without confirmation.
 - Do not change the system PATH.
 - With several tasks, do them in order and say what you are editing each time.
-- Anything "Proposed" in DESIGN.md needs approval before code depends on it.
+- Anything "Undecided" or "not yet approved" in DESIGN.md needs approval before code depends on it.
 - A change to a "Decided" item: state what it forces us to rebuild, then ask.
 - New ideas go to LATER.md.
+
+## Working with the user
+You lead the project day to day. The user decides; you propose, build and check.
+- Explain in plain, short language. The user is learning.
+- Ask at most 3 questions at a time, each with your recommendation and the reason.
+- Do not just agree. If an idea adds cost, breaks balance or causes rework, say so.
+- Check current Godot documentation before relying on memory.
+- Record every decision in DESIGN.md the moment it is made.
+
+## How to run Phase 1 (design only)
+Work through these in order, one topic per step, updating files after each:
+1. The "Undecided" table in DESIGN.md that concerns combat.
+2. Type chart and damage and stat rules, with worked examples.
+3. The first 5 pets: stats, moves, uses, ability. Then a paper battle the user can play
+   through in chat to test how it feels. Adjust.
+4. Items, gear, brews and recipes for the first playable.
+5. First biome, dungeon, enemies, boss, taming and progression curve.
+6. Screen sketches, controls, camera.
+7. One art sample from CC0 models, in a throwaway scene, checked on the phone.
+Save sheets as Markdown in docs/. No game code until the user says Phase 1 is done.
+
+## When to send the user to Claude
+Claude is used sparingly (usage limits), so solve normal problems yourself. Suggest it when:
+- a change to a "Decided" item would force significant rebuilding;
+- an architecture choice is hard to reverse (save format, networking, rules structure);
+- the same bug survives 3 real attempts;
+- before starting Phase 3 and Phase 10, for a plan review.
+Claude remembers nothing from earlier chats, so first write HELP.md: current phase, the
+question, what was tried, exact errors, relevant files, and your recommendation. Tell the
+user to attach HELP.md, DESIGN.md and ROADMAP.md.
 
 ## Quality gate before a phase is DONE
 - Project opens with no errors or new warnings.

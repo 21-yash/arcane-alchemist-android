@@ -15,7 +15,7 @@ DONE and mark the next one CURRENT.
 
 ## Phase 1: Design freeze
 **Status:** CURRENT
-- Approve or change every "Proposed" item
+- Settle every "Undecided" item in DESIGN.md (see AGENTS.md "How to run Phase 1")
 - Pet stat and move sheets, gear sheet, recipes, biome and enemy lists
 - Screen sketches, controls, one approved art sample
 - **Exit:** user approves every sheet; no open rule questions
@@ -30,7 +30,7 @@ DONE and mark the next one CURRENT.
 ## Phase 3: Rules core
 **Status:** PENDING
 - Content schemas and validator
-- Turns, Focus, types, effects, swapping, loot, seeded randomness
+- Turns, move uses, abilities, types, effects, swapping, loot, seeded randomness
 - Battle simulator and tests
 - **Exit:** tests pass; 1,000 simulated battles with no stuck fights
 - **Do not build:** graphics
@@ -92,4 +92,5 @@ DONE and mark the next one CURRENT.
 - **Exit:** a week of testers with no crash or lost save
 
 ## Notes
-Phase 0 so far: Godot 4.7 downloaded; phone connected with USB debugging.
+Phase 0 committed as fd12ef5 in C:\arcane-alchemist. No online backup yet. The old copy at
+D:\arcane-alchemist-android can be deleted once the user agrees.
